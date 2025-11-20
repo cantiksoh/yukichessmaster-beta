@@ -1,0 +1,214 @@
+{
+  "famous_games": {
+    "description": "Database of famous chess games for AI to learn from",
+    "games": [
+      {
+        "id": "immortal_game",
+        "white": "Adolf Anderssen",
+        "black": "Lionel Kieseritzky",
+        "year": 1851,
+        "opening": "King's Gambit",
+        "moves": "1.e4 e5 2.f4 exf4 3.Bc4 Qh4+ 4.Kf1 b5 5.Bxb5 Nf6 6.Nf3 Qh6 7.d3 Nh5 8.Nh4 Qg5 9.Nf5 c6 10.g4 Nf6 11.Rg1 cxb5 12.h4 Qg6 13.h5 Qg5 14.Qf3 Ng8 15.Bxf4 Qf6 16.Nc3 Bc5 17.Nd5 Qxb2 18.Bd6 Bxg1 19.e5 Qxa1+ 20.Ke2 Na6 21.Nxg7+ Kd8 22.Qf6+ Nxf6 23.Be7#",
+        "lesson": "Sacrificial attack, piece coordination",
+        "difficulty": "advanced"
+      },
+      {
+        "id": "evergreen_game",
+        "white": "Adolf Anderssen",
+        "black": "Jean Dufresne",
+        "year": 1852,
+        "opening": "Evans Gambit",
+        "moves": "1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 exd4 7.O-O d3 8.Qb3 Qf6 9.e5 Qg6 10.Re1 Nge7 11.Ba3 b5 12.Qxb5 Rb8 13.Qa4 Bb6 14.Nbd2 Bb7 15.Ne4 Qf5 16.Bxd3 Qh5 17.Nf6+ gxf6 18.exf6 Rg8 19.Rad1 Qxf3 20.Rxe7+ Nxe7 21.Qxd7+ Kxd7 22.Bf5+ Ke8 23.Bd7+ Kf8 24.Bxe7#",
+        "lesson": "Gambit play, king hunt",
+        "difficulty": "intermediate"
+      },
+      {
+        "id": "kasparov_deep_blue",
+        "white": "Garry Kasparov",
+        "black": "Deep Blue",
+        "year": 1996,
+        "opening": "Reti Opening",
+        "moves": "1.Nf3 d5 2.g3 Bg4 3.b3 Nd7 4.Bb2 e6 5.c4 Ngf6 6.cxd5 exd5 7.Bg2 Bd6 8.O-O O-O 9.d3 Re8 10.Nbd2 a5 11.h3 Bh5 12.e4 dxe4 13.dxe4 Nc5 14.Qc2 Qe7 15.Rfe1 Rad8 16.Rad1 Qc7 17.Nf1 Bc8 18.Ng5 Nd3 19.Bxd3 Rxd3 20.Rxd3 Bxg3 21.fxg3 Qxg3+ 22.Kh1 Qxh3+ 23.Kg1 Qg3+ 24.Kh1 Qh4+ 25.Kg1 Qf4 26.Rf1 Qg4 27.Qf2 h6 28.Nh3 Bxh3 29.Bxf6 gxf6 30.Qxf6 Qe4+ 31.Kh2 Qxe1 32.Qxh6 Qh4+ 33.Kg1 Qe1+ 34.Kh2 Qxh1+ 35.Kxh1 Bf5 36.Qxf8+ Kxf8 37.Kg1 Ke7 38.Kf2 Kd6 39.Ke3 Kc5 40.Kd3 Kb4 41.Nd2 Ka3 42.Kc2 b5 43.Nc4+ Kb4 44.Nxa5 Kxa5 45.Kc3 Ka4 46.Kc4 Ka3 47.Kc3 Ka4 48.Kc4 Ka3 49.Kc3",
+        "lesson": "Computer precision, endgame technique",
+        "difficulty": "master"
+      },
+      {
+        "id": "morphy_duke",
+        "white": "Paul Morphy",
+        "black": "Duke of Brunswick",
+        "year": 1858,
+        "opening": "Philidor Defense",
+        "moves": "1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3 Qe7 8.Nc3 c6 9.Bg5 b5 10.Nxb5 cxb5 11.Bxb5+ Nbd7 12.O-O-O Rd8 13.Rxd7 Rxd7 14.Rd1 Qe6 15.Bxd7+ Nxd7 16.Qb8+ Nxb8 17.Rd8#",
+        "lesson": "Development, king safety, tactics",
+        "difficulty": "master"
+      },
+      {
+        "id": "spassky_fischer",
+        "white": "Boris Spassky",
+        "black": "Bobby Fischer",
+        "year": 1972,
+        "opening": "Sicilian Defense",
+        "moves": "1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bc4 e6 7.Bb3 b5 8.O-O Be7 9.Qf3 Qc7 10.Qg3 O-O 11.Bh6 Ne8 12.Rad1 Bd7 13.Rfe1 Nc6 14.Nxc6 Bxc6 15.e5 Bxg3 16.exf6 Bxh2+ 17.Kxh2 Qxg3+ 18.Kxg3 gxf6 19.Rd3 Kh8 20.Rh1 Rg8+ 21.Kf3 Rd8 22.Ke4 Rd4+ 23.Ke3 Rd5 24.Rh6 Kg7 25.Rh4 f5 26.Rh3 e5 27.Rg3+ Kh8 28.Rf3 Rd4 29.Ke2 e4 30.Rg3 f4 31.Rh3 h5 32.Kf1 Rd2 33.Rc3 Rxf2+ 34.Kg1 Rg2+ 35.Kh1 Rxg3 36.Rc8+ Kg7 37.Rc7+ Kh6 38.Rxh7+ Kg5 39.Rg7+ Kh4 40.Rh7+ Kg3 41.Rg7+ Kf2 42.Rf7 f3 43.Rxf3+ Kxf3",
+        "lesson": "Positional play, endgame technique",
+        "difficulty": "grandmaster"
+      },
+      {
+        "id": "anderssen_kolisch",
+        "white": "Adolf Anderssen",
+        "black": "Ignatz Kolisch",
+        "year": 1851,
+        "opening": "Danish Gambit",
+        "moves": "1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2 d6 6.Nf3 Be6 7.Bxe6 fxe6 8.Qb3 Qd7 9.Ng5 Nh6 10.Nxe6 Qc6 11.Nxg7+ Kd7 12.Qxg8 Rxg8 13.Nf5+ Ke8 14.Nxh6 Rxg2 15.O-O-O Qxe4 16.Rhe1 Qc6 17.Nf5+ Kf7 18.Nxd6+ Kg7 19.Nxc8 Rxc8 20.Rxe7+ Kh6 21.Rxh7#",
+        "lesson": "Gambit play, king hunt, material sacrifice",
+        "difficulty": "advanced"
+      }
+    ]
+  },
+  "opening_book": {
+    "description": "Realistic chess openings with proper piece development",
+    "openings": [
+      {
+        "name": "Italian Game - Giuoco Piano",
+        "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "d3", "Nf6", "Nc3", "d6", "Bg5", "h6", "Bxf6", "Qxf6"],
+        "evaluation": 0.2,
+        "frequency": 0.15,
+        "characteristics": ["quick development", "central control", "king safety", "piece coordination"]
+      },
+      {
+        "name": "Ruy Lopez - Berlin Defense",
+        "moves": ["e4", "e5", "Nf3", "Nc6", "Bb5", "Nf6", "O-O", "Nxe4", "d4", "Nd6", "Bxc6", "dxc6", "dxe5", "Nf5"],
+        "evaluation": 0.3,
+        "frequency": 0.20,
+        "characteristics": ["pressure on center", "long-term advantage", "positional", "castling"]
+      },
+      {
+        "name": "Queen's Gambit Declined",
+        "moves": ["d4", "d5", "c4", "e6", "Nc3", "Nf6", "Bg5", "Be7", "e3", "O-O", "Nf3", "Nbd7", "Rc1", "c6"],
+        "evaluation": 0.25,
+        "frequency": 0.18,
+        "characteristics": ["central control", "pawn structure", "positional", "piece development"]
+      },
+      {
+        "name": "Sicilian Defense - Najdorf",
+        "moves": ["e4", "c5", "Nf3", "d6", "d4", "cxd4", "Nxd4", "Nf6", "Nc3", "a6", "Bg5", "e6", "f4", "Qb6"],
+        "evaluation": 0.1,
+        "frequency": 0.25,
+        "characteristics": ["counterplay", "asymmetrical", "sharp", "kingside attack"]
+      },
+      {
+        "name": "King's Gambit - Classical",
+        "moves": ["e4", "e5", "f4", "exf4", "Nf3", "g5", "Bc4", "g4", "O-O", "gxf3", "Qxf3", "Qf6", "d3", "Bg7"],
+        "evaluation": 0.3,
+        "frequency": 0.12,
+        "characteristics": ["aggressive", "sacrificial", "kingside attack", "gambit", "castling"]
+      },
+      {
+        "name": "Evans Gambit - Accepted",
+        "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "b4", "Bxb4", "c3", "Bc5", "d4", "exd4", "O-O", "d6"],
+        "evaluation": 0.4,
+        "frequency": 0.08,
+        "characteristics": ["aggressive", "piece development", "center control", "gambit", "castling"]
+      },
+      {
+        "name": "Danish Gambit - Accepted",
+        "moves": ["e4", "e5", "d4", "exd4", "c3", "dxc3", "Bc4", "cxb2", "Bxb2", "Nf6", "Nc3", "Bb4", "Nf3", "O-O"],
+        "evaluation": 0.35,
+        "frequency": 0.06,
+        "characteristics": ["double pawn sacrifice", "rapid development", "kingside attack", "gambit", "castling"]
+      },
+      {
+        "name": "Budapest Gambit - Fajarowicz",
+        "moves": ["d4", "Nf6", "c4", "e5", "dxe5", "Ng4", "Nf3", "Bc5", "e3", "Nc6", "Nc3", "O-O", "Be2", "Ngxe5"],
+        "evaluation": 0.2,
+        "frequency": 0.09,
+        "characteristics": ["early counterplay", "kingside pressure", "pawn sacrifice", "gambit", "development"]
+      },
+      {
+        "name": "Blackmar-Diemer Gambit - Euwe Defense",
+        "moves": ["d4", "d5", "e4", "dxe4", "Nc3", "Nf6", "f3", "exf3", "Nxf3", "Bg4", "h3", "Bxf3", "Qxf3", "c6"],
+        "evaluation": 0.3,
+        "frequency": 0.07,
+        "characteristics": ["sharp", "tactical", "kingside attack", "gambit", "piece activity"]
+      },
+      {
+        "name": "Scotch Gambit - Accepted",
+        "moves": ["e4", "e5", "Nf3", "Nc6", "d4", "exd4", "Bc4", "Bc5", "Ng5", "Nh6", "Nxf7", "Nxf7", "Bxf7+", "Kxf7"],
+        "evaluation": 0.25,
+        "frequency": 0.08,
+        "characteristics": ["center control", "piece activity", "development", "gambit", "kingside attack"]
+      },
+      {
+        "name": "Vienna Game - Stanley Variation",
+        "moves": ["e4", "e5", "Nc3", "Nf6", "Bc4", "Nxe4", "Qh5", "Nd6", "Bb3", "Be7", "Nf3", "Nc6", "Nxe5", "O-O"],
+        "evaluation": 0.2,
+        "frequency": 0.06,
+        "characteristics": ["kingside attack", "piece sacrifice", "initiative", "development", "castling"]
+      },
+      {
+        "name": "Philidor Defense - Hanham Variation",
+        "moves": ["e4", "e5", "Nf3", "d6", "d4", "Nf6", "Nc3", "Nbd7", "Bc4", "Be7", "O-O", "O-O", "Qe2", "c6"],
+        "evaluation": 0.15,
+        "frequency": 0.12,
+        "characteristics": ["solid", "positional", "pawn chain", "defense", "castling"]
+      },
+      {
+        "name": "French Defense - Advance Variation",
+        "moves": ["e4", "e6", "d4", "d5", "e5", "c5", "c3", "Nc6", "Nf3", "Qb6", "Bd3", "cxd4", "cxd4", "Bd7"],
+        "evaluation": 0.1,
+        "frequency": 0.18,
+        "characteristics": ["solid", "counterattacking", "pawn structure", "positional", "piece development"]
+      },
+      {
+        "name": "Caro-Kann Defense - Advance Variation",
+        "moves": ["e4", "c6", "d4", "d5", "e5", "Bf5", "Nf3", "e6", "Be2", "c5", "c3", "Nc6", "O-O", "Nge7"],
+        "evaluation": 0.05,
+        "frequency": 0.16,
+        "characteristics": ["solid", "central control", "pawn structure", "positional", "castling"]
+      },
+      {
+        "name": "Nimzo-Indian Defense - Classical",
+        "moves": ["d4", "Nf6", "c4", "e6", "Nc3", "Bb4", "Qc2", "O-O", "a3", "Bxc3+", "Qxc3", "b6", "Bg5", "Bb7"],
+        "evaluation": 0.2,
+        "frequency": 0.14,
+        "characteristics": ["hypermodern", "pressure on center", "piece activity", "positional", "castling"]
+      },
+      {
+        "name": "English Opening - Symmetrical",
+        "moves": ["c4", "e5", "Nc3", "Nf6", "Nf3", "Nc6", "g3", "Bb4", "Bg2", "O-O", "O-O", "Re8", "d3", "d5"],
+        "evaluation": 0.15,
+        "frequency": 0.11,
+        "characteristics": ["flank development", "flexible", "positional", "castling", "center control"]
+      },
+      {
+        "name": "Reti Opening - Classical",
+        "moves": ["Nf3", "d5", "c4", "e6", "g3", "Nf6", "Bg2", "Be7", "O-O", "O-O", "d4", "Nbd7", "Nc3", "c6"],
+        "evaluation": 0.18,
+        "frequency": 0.13,
+        "characteristics": ["hypermodern", "flank development", "flexible", "positional", "castling"]
+      }
+    ]
+  },
+  "endgame_patterns": {
+    "description": "Essential endgame knowledge",
+    "patterns": [
+      {
+        "name": "king_pawn_vs_king",
+        "description": "Basic pawn endgame",
+        "key_squares": ["opposition", "critical squares"],
+        "winning_method": "king support, pawn promotion"
+      },
+      {
+        "name": "rook_pawn_vs_rook",
+        "description": "Lucena and Philidor positions",
+        "key_concepts": ["cutting off king", "passive defense"],
+        "difficulty": "intermediate"
+      },
+      {
+        "name": "queen_vs_pawn",
+        "description": "Queen stopping advanced pawn",
+        "critical_positions": ["7th rank pawn", "stalemate tricks"],
+        "difficulty": "advanced"
+      }
+    ]
+  }
+}

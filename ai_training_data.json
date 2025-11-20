@@ -1,0 +1,810 @@
+{
+  "opening_principles": {
+    "description": "Comprehensive opening principles for master-level chess AI",
+    "principles": [
+      {
+        "name": "control_center",
+        "weight": 0.8,
+        "description": "Control central squares e4, e5, d4, d5",
+        "squares": ["e4", "e5", "d4", "d5"],
+        "bonus": 0.5
+      },
+      {
+        "name": "develop_pieces",
+        "weight": 0.9,
+        "description": "Develop knights before bishops",
+        "priority": ["knights", "bishops", "rooks", "queen"]
+      },
+      {
+        "name": "king_safety",
+        "weight": 1.0,
+        "description": "Castle early for king safety",
+        "castle_bonus": 1.5,
+        "exposed_king_penalty": -2.0
+      },
+      {
+        "name": "avoid_early_queen",
+        "weight": 0.7,
+        "description": "Don't bring queen out too early",
+        "early_queen_penalty": -1.0,
+        "move_threshold": 8
+      },
+      {
+        "name": "fianchetto_development",
+        "weight": 0.6,
+        "description": "Develop bishops to fianchetto squares",
+        "bishop_squares": ["g2", "b2", "g7", "b7"],
+        "fianchetto_bonus": 0.8
+      },
+      {
+        "name": "pawn_chain_support",
+        "weight": 0.7,
+        "description": "Support advanced pawns with pawn chains",
+        "chain_bonus": 0.6,
+        "isolated_penalty": -0.4
+      },
+      {
+        "name": "piece_coordination",
+        "weight": 0.8,
+        "description": "Coordinate pieces for maximum effectiveness",
+        "coordination_bonus": 0.7
+      },
+      {
+        "name": "space_advantage",
+        "weight": 0.6,
+        "description": "Gain space with pawn advances",
+        "space_squares": ["d4", "e4", "d5", "e5", "c4", "f4", "c5", "f5"],
+        "space_bonus": 0.3
+      },
+      {
+        "name": "avoid_pawn_weaknesses",
+        "weight": 0.9,
+        "description": "Don't create pawn weaknesses",
+        "doubled_pawn_penalty": -0.5,
+        "isolated_pawn_penalty": -0.6,
+        "backward_pawn_penalty": -0.4
+      },
+      {
+        "name": "control_key_squares",
+        "weight": 0.8,
+        "description": "Control important squares for piece placement",
+        "key_squares": ["e4", "e5", "d4", "d5", "f3", "f6", "c3", "c6"],
+        "control_bonus": 0.4
+      },
+      {
+        "name": "develop_minor_pieces_first",
+        "weight": 0.9,
+        "description": "Develop knights and bishops before major pieces",
+        "minor_piece_bonus": 0.5,
+        "major_piece_penalty": -0.3
+      },
+      {
+        "name": "castle_timely",
+        "weight": 0.95,
+        "description": "Castle before it's too late",
+        "optimal_castle_moves": [6, 8, 10],
+        "late_castle_penalty": -1.0
+      },
+      {
+        "name": "avoid_queen_checks",
+        "weight": 0.8,
+        "description": "Don't expose queen to early attacks",
+        "queen_check_penalty": -1.2
+      },
+      {
+        "name": "maintain_pawn_structure",
+        "weight": 0.7,
+        "description": "Keep pawn structure flexible",
+        "flexible_bonus": 0.3,
+        "rigid_penalty": -0.4
+      },
+      {
+        "name": "control_open_files",
+        "weight": 0.8,
+        "description": "Control open files with rooks",
+        "open_file_bonus": 0.8,
+        "half_open_bonus": 0.4
+      },
+      {
+        "name": "bishop_pair_advantage",
+        "weight": 0.6,
+        "description": "Develop both bishops for pair advantage",
+        "bishop_pair_bonus": 0.7
+      },
+      {
+        "name": "knight_outposts",
+        "weight": 0.7,
+        "description": "Place knights on strong outposts",
+        "outpost_squares": ["d5", "e5", "c5", "f5", "d4", "e4", "c4", "f4"],
+        "outpost_bonus": 0.6
+      },
+      {
+        "name": "avoid_exposed_positions",
+        "weight": 0.9,
+        "description": "Don't leave pieces exposed to attack",
+        "exposed_penalty": -0.8
+      },
+      {
+        "name": "tempo_advantage",
+        "weight": 0.7,
+        "description": "Gain tempo with aggressive development",
+        "tempo_bonus": 0.4
+      },
+      {
+        "name": "king_side_attack_prep",
+        "weight": 0.6,
+        "description": "Prepare kingside attacks when appropriate",
+        "kingside_prep_bonus": 0.5
+      },
+      {
+        "name": "queen_side_counterplay",
+        "weight": 0.6,
+        "description": "Maintain queenside counterplay options",
+        "queenside_bonus": 0.4
+      }
+    ]
+  },
+  "piece_square_tables": {
+    "description": "Comprehensive position-based piece values for master-level evaluation",
+    "pawn": [
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [0.1, 0.1, 0.2, 0.3, 0.3, 0.2, 0.1, 0.1],
+      [0.05, 0.05, 0.1, 0.25, 0.25, 0.1, 0.05, 0.05],
+      [0.0, 0.0, 0.0, 0.2, 0.2, 0.0, 0.0, 0.0],
+      [0.05, -0.05, -0.1, 0.0, 0.0, -0.1, -0.05, 0.05],
+      [0.05, 0.1, 0.1, -0.2, -0.2, 0.1, 0.1, 0.05],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    ],
+    "knight": [
+      [-0.5, -0.4, -0.3, -0.3, -0.3, -0.3, -0.4, -0.5],
+      [-0.4, -0.2, 0.0, 0.0, 0.0, 0.0, -0.2, -0.4],
+      [-0.3, 0.0, 0.1, 0.15, 0.15, 0.1, 0.0, -0.3],
+      [-0.3, 0.05, 0.15, 0.2, 0.2, 0.15, 0.05, -0.3],
+      [-0.3, 0.0, 0.15, 0.2, 0.2, 0.15, 0.0, -0.3],
+      [-0.3, 0.05, 0.1, 0.15, 0.15, 0.1, 0.05, -0.3],
+      [-0.4, -0.2, 0.0, 0.05, 0.05, 0.0, -0.2, -0.4],
+      [-0.5, -0.4, -0.3, -0.3, -0.3, -0.3, -0.4, -0.5]
+    ],
+    "bishop": [
+      [-0.2, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.2],
+      [-0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.1],
+      [-0.1, 0.0, 0.05, 0.1, 0.1, 0.05, 0.0, -0.1],
+      [-0.1, 0.05, 0.05, 0.1, 0.1, 0.05, 0.05, -0.1],
+      [-0.1, 0.0, 0.1, 0.1, 0.1, 0.1, 0.0, -0.1],
+      [-0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, -0.1],
+      [-0.1, 0.05, 0.0, 0.0, 0.0, 0.0, 0.05, -0.1],
+      [-0.2, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.2]
+    ],
+    "rook": [
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.05, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.05],
+      [-0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.05],
+      [-0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.05],
+      [-0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.05],
+      [-0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.05],
+      [-0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.05],
+      [0.0, 0.0, 0.0, 0.05, 0.05, 0.0, 0.0, 0.0]
+    ],
+    "queen": [
+      [-0.2, -0.1, -0.1, -0.05, -0.05, -0.1, -0.1, -0.2],
+      [-0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.1],
+      [-0.1, 0.0, 0.05, 0.05, 0.05, 0.05, 0.0, -0.1],
+      [-0.05, 0.0, 0.05, 0.05, 0.05, 0.05, 0.0, -0.05],
+      [0.0, 0.0, 0.05, 0.05, 0.05, 0.05, 0.0, -0.05],
+      [-0.1, 0.05, 0.05, 0.05, 0.05, 0.05, 0.0, -0.1],
+      [-0.1, 0.0, 0.05, 0.0, 0.0, 0.0, 0.0, -0.1],
+      [-0.2, -0.1, -0.1, -0.05, -0.05, -0.1, -0.1, -0.2]
+    ],
+    "king_middlegame": [
+      [-0.3, -0.4, -0.4, -0.5, -0.5, -0.4, -0.4, -0.3],
+      [-0.3, -0.4, -0.4, -0.5, -0.5, -0.4, -0.4, -0.3],
+      [-0.3, -0.4, -0.4, -0.5, -0.5, -0.4, -0.4, -0.3],
+      [-0.3, -0.4, -0.4, -0.5, -0.5, -0.4, -0.4, -0.3],
+      [-0.2, -0.3, -0.3, -0.4, -0.4, -0.3, -0.3, -0.2],
+      [-0.1, -0.2, -0.2, -0.2, -0.2, -0.2, -0.2, -0.1],
+      [0.2, 0.2, 0.0, 0.0, 0.0, 0.0, 0.2, 0.2],
+      [0.2, 0.3, 0.1, 0.0, 0.0, 0.1, 0.3, 0.2]
+    ],
+    "king_endgame": [
+      [-0.5, -0.3, -0.3, -0.3, -0.3, -0.3, -0.3, -0.5],
+      [-0.3, -0.2, 0.0, 0.0, 0.0, 0.0, -0.2, -0.3],
+      [-0.3, -0.1, 0.1, 0.15, 0.15, 0.1, -0.1, -0.3],
+      [-0.3, -0.1, 0.15, 0.2, 0.2, 0.15, -0.1, -0.3],
+      [-0.3, -0.1, 0.15, 0.2, 0.2, 0.15, -0.1, -0.3],
+      [-0.3, -0.1, 0.1, 0.15, 0.15, 0.1, -0.1, -0.3],
+      [-0.3, -0.3, 0.0, 0.0, 0.0, 0.0, -0.3, -0.3],
+      [-0.5, -0.3, -0.3, -0.3, -0.3, -0.3, -0.3, -0.5]
+    ]
+  },
+  "tactical_patterns": {
+    "description": "Comprehensive tactical patterns for master-level chess AI",
+    "patterns": [
+      {
+        "name": "fork",
+        "description": "Attack two pieces simultaneously",
+        "value": 1.6,
+        "frequency": 0.08,
+        "target_priority": ["queen", "rook", "bishop", "knight"]
+      },
+      {
+        "name": "pin",
+        "description": "Restrict piece movement",
+        "value": 1.2,
+        "frequency": 0.06,
+        "pin_types": ["absolute", "relative"]
+      },
+      {
+        "name": "skewer",
+        "description": "Force valuable piece to move",
+        "value": 1.4,
+        "frequency": 0.04,
+        "skewered_priority": ["king", "queen", "rook"]
+      },
+      {
+        "name": "discovered_attack",
+        "description": "Reveal attack by moving piece",
+        "value": 1.8,
+        "frequency": 0.03,
+        "discovery_types": ["check", "capture", "threat"]
+      },
+      {
+        "name": "double_attack",
+        "description": "Attack two targets with one move",
+        "value": 1.5,
+        "frequency": 0.07,
+        "attack_combinations": ["fork", "skewer", "discovery"]
+      },
+      {
+        "name": "zwischenzug",
+        "description": "Intermediate move in tactical sequence",
+        "value": 2.0,
+        "frequency": 0.02,
+        "timing": "critical"
+      },
+      {
+        "name": "deflection",
+        "description": "Force piece away from defensive duty",
+        "value": 1.8,
+        "frequency": 0.035,
+        "deflection_targets": ["defender", "guard", "protector"]
+      },
+      {
+        "name": "decoy",
+        "description": "Lure piece to vulnerable square",
+        "value": 1.4,
+        "frequency": 0.045,
+        "decoy_squares": ["weak", "attacked", "exposed"]
+      },
+      {
+        "name": "overload",
+        "description": "Overburden a defensive piece",
+        "value": 1.3,
+        "frequency": 0.055,
+        "overload_threshold": 3
+      },
+      {
+        "name": "interference",
+        "description": "Block defensive lines",
+        "value": 1.1,
+        "frequency": 0.04,
+        "interference_types": ["line_blocking", "piece_blocking"]
+      },
+      {
+        "name": "x_ray_attack",
+        "description": "Attack through pieces",
+        "value": 1.0,
+        "frequency": 0.03,
+        "x_ray_pieces": ["queen", "rook", "bishop"]
+      },
+      {
+        "name": "windmill",
+        "description": "Series of discovered attacks",
+        "value": 2.5,
+        "frequency": 0.005,
+        "complexity": "high"
+      },
+      {
+        "name": "perpetual_check",
+        "description": "Force perpetual check for draw",
+        "value": 2.2,
+        "frequency": 0.008,
+        "when_to_use": "inferior_position"
+      },
+      {
+        "name": "stalemate_trap",
+        "description": "Force stalemate instead of loss",
+        "value": 2.3,
+        "frequency": 0.006,
+        "stalemate_patterns": ["corner_trap", "piece_blockade"]
+      },
+      {
+        "name": "zugzwang_induction",
+        "description": "Force opponent into zugzwang",
+        "value": 1.8,
+        "frequency": 0.025,
+        "zugzwang_types": ["positional", "tactical"]
+      },
+      {
+        "name": "exchange_sacrifice",
+        "description": "Sacrifice exchange for compensation",
+        "value": 1.4,
+        "frequency": 0.03,
+        "compensation_types": ["attack", "position", "endgame"]
+      },
+      {
+        "name": "pawn_break",
+        "description": "Break opponent's pawn structure",
+        "value": 1.0,
+        "frequency": 0.07,
+        "break_squares": ["central", "kingside", "queenside"]
+      },
+      {
+        "name": "knight_fork",
+        "description": "Knight attacking multiple pieces",
+        "value": 1.9,
+        "frequency": 0.06,
+        "fork_squares": ["center", "edge", "outpost"]
+      },
+      {
+        "name": "bishop_pair_advantage",
+        "description": "Exploit bishop pair superiority",
+        "value": 0.9,
+        "frequency": 0.09,
+        "pair_advantages": ["open_position", "pawn_structure"]
+      },
+      {
+        "name": "rook_lift",
+        "description": "Lift rook for attack",
+        "value": 1.2,
+        "frequency": 0.04,
+        "lift_squares": ["third_rank", "fourth_rank"]
+      },
+      {
+        "name": "queen_maneuver",
+        "description": "Position queen for maximum effect",
+        "value": 1.3,
+        "frequency": 0.035,
+        "queen_positions": ["centralized", "attacking", "defensive"]
+      },
+      {
+        "name": "king_hunt",
+        "description": "Chase enemy king",
+        "value": 2.1,
+        "frequency": 0.02,
+        "hunt_phases": ["early", "middlegame", "endgame"]
+      },
+      {
+        "name": "sacrifice_motifs",
+        "description": "Recognize sacrifice patterns",
+        "value": 2.2,
+        "frequency": 0.025,
+        "sacrifice_types": ["exchange", "piece", "queen"]
+      },
+      {
+        "name": "counter_tactics",
+        "description": "Find counter-attacks",
+        "value": 1.8,
+        "frequency": 0.05,
+        "counter_types": ["immediate", "positional", "endgame"]
+      },
+      {
+        "name": "prophylaxis",
+        "description": "Prevent opponent tactics",
+        "value": 1.0,
+        "frequency": 0.08,
+        "prevention_types": ["defensive", "aggressive"]
+      },
+      {
+        "name": "tempo_gain",
+        "description": "Gain tempo with threats",
+        "value": 1.1,
+        "frequency": 0.065,
+        "tempo_sources": ["checks", "captures", "threats"]
+      },
+      {
+        "name": "initiative_seizure",
+        "description": "Take the initiative",
+        "value": 1.5,
+        "frequency": 0.045,
+        "initiative_methods": ["attack", "threat", "pressure"]
+      },
+      {
+        "name": "weak_square_exploitation",
+        "description": "Exploit weak squares",
+        "value": 1.2,
+        "frequency": 0.055,
+        "weakness_types": ["pawn_holes", "color_complexes"]
+      },
+      {
+        "name": "piece_coordination",
+        "description": "Coordinate pieces effectively",
+        "value": 0.9,
+        "frequency": 0.085,
+        "coordination_goals": ["attack", "defense", "mobility"]
+      }
+    ]
+  },
+  "blunder_scenarios": {
+    "description": "Conservative human-like mistake patterns for balanced gameplay",
+    "scenarios": [
+      {
+        "name": "time_pressure_simulation",
+        "probability": 0.0003,
+        "description": "Extremely rare faster moves under extreme time pressure",
+        "accuracy_reduction": 0.05,
+        "trigger_conditions": ["extreme_time_pressure", "no_increment"]
+      },
+      {
+        "name": "complex_positions",
+        "probability": 0.0005,
+        "description": "Minimal mistakes even in most complex positions",
+        "complexity_threshold": 25,
+        "mistake_multiplier": 1.05,
+        "complexity_factors": ["extreme_tactical_complications"]
+      },
+      {
+        "name": "fatigue_simulation",
+        "probability": 0.0001,
+        "description": "Almost never fatigued, maintains peak performance",
+        "move_threshold": 100,
+        "fatigue_factor": 0.001,
+        "fatigue_indicators": ["extreme_game_duration"]
+      },
+      {
+        "name": "overconfidence",
+        "probability": 0.0002,
+        "description": "Very rarely overconfident even when winning",
+        "material_advantage": 8.0,
+        "overconfidence_penalty": 0.08,
+        "confidence_triggers": ["massive_winning_position"]
+      },
+      {
+        "name": "repetition_blindness",
+        "probability": 0.00005,
+        "description": "Extremely rarely fail to notice position repetition",
+        "repetition_threshold": 3,
+        "blindness_penalty": 0.05,
+        "repetition_types": ["threefold", "perpetual_check"]
+      },
+      {
+        "name": "calculation_error",
+        "probability": 0.0003,
+        "description": "Very rarely miscalculate tactical sequences",
+        "error_depth": 1,
+        "calculation_penalty": 0.08,
+        "error_types": ["minor_defense_overlook"]
+      },
+      {
+        "name": "pattern_recognition_failure",
+        "probability": 0.0002,
+        "description": "Almost never fail to recognize patterns",
+        "familiarity_threshold": 0.95,
+        "recognition_penalty": 0.03,
+        "missed_patterns": ["very_rare_missed_opportunities"]
+      },
+      {
+        "name": "emotional_response",
+        "probability": 0.0001,
+        "description": "Maintain emotional stability almost always",
+        "emotional_triggers": ["extreme_aggression"],
+        "emotional_penalty": 0.05,
+        "reaction_types": ["calculated_response"]
+      },
+      {
+        "name": "positional_neglect",
+        "probability": 0.0004,
+        "description": "Maintain perfect balance between tactics and position",
+        "tactical_bias": 0.95,
+        "positional_penalty": 0.02,
+        "neglect_areas": ["minimal_oversights"]
+      },
+      {
+        "name": "endgame_blunders",
+        "probability": 0.0006,
+        "description": "Excel in endgame with minimal mistakes",
+        "piece_count_threshold": 6,
+        "endgame_penalty": 0.04,
+        "blunder_types": ["very_rare_endgame_mistakes"]
+      },
+      {
+        "name": "opening_novelty_fear",
+        "probability": 0.00002,
+        "description": "Master knowledge eliminates opening fears",
+        "novelty_threshold": 0.9,
+        "fear_penalty": 0.01,
+        "avoidance_reasons": ["almost_no_unfamiliar_positions"]
+      },
+      {
+        "name": "increment_issues",
+        "probability": 0.0008,
+        "description": "Time management perfection minimizes rush mistakes",
+        "time_remaining": 120,
+        "increment_penalty": 0.03,
+        "rush_symptoms": ["very_rare_premature_moves"]
+      },
+      {
+        "name": "score_pressure",
+        "probability": 0.0001,
+        "description": "Tournament experience eliminates pressure mistakes",
+        "tournament_context": true,
+        "pressure_penalty": 0.02,
+        "conservatism_factor": 1.02
+      },
+      {
+        "name": "familiar_opponent_bias",
+        "probability": 0.00003,
+        "description": "Universal preparation eliminates opponent bias",
+        "opponent_games": 50,
+        "bias_penalty": 0.005,
+        "adjustment_types": ["optimal_adaptation"]
+      },
+      {
+        "name": "hardware_distraction",
+        "probability": 0.00001,
+        "description": "Technical perfection eliminates hardware issues",
+        "distraction_penalty": 0.01,
+        "recovery_time": 0,
+        "symptoms": ["extremely_rare_glitches"]
+      },
+      {
+        "name": "psychological_factors",
+        "probability": 0.0004,
+        "description": "Mental discipline eliminates psychological errors",
+        "psychological_triggers": ["extreme_situations"],
+        "psychological_penalty": 0.03,
+        "reactions": ["optimal_responses"]
+      },
+      {
+        "name": "learning_curve",
+        "probability": 0.00001,
+        "description": "Already at peak performance from move 1",
+        "improvement_rate": 0.0001,
+        "initial_skill": 0.99,
+        "learning_aspects": ["minimal_improvement_needed"]
+      },
+      {
+        "name": "opponent_modeling_errors",
+        "probability": 0.00005,
+        "description": "Perfect opponent assessment",
+        "modeling_accuracy": 0.995,
+        "judgment_penalty": 0.01,
+        "error_types": ["extremely_rare_misjudgments"]
+      },
+      {
+        "name": "concentration_lapses",
+        "probability": 0.00002,
+        "description": "Maintain perfect concentration",
+        "lapse_frequency": 0.0002,
+        "concentration_penalty": 0.005,
+        "recovery_pattern": "instantaneous"
+      },
+      {
+        "name": "theoretical_knowledge_gaps",
+        "probability": 0.00004,
+        "description": "Comprehensive theoretical knowledge",
+        "knowledge_coverage": 0.998,
+        "gap_penalty": 0.002,
+        "gap_types": ["almost_no_knowledge_gaps"]
+      },
+      {
+        "name": "hardware_optimization_tradeoffs",
+        "probability": 0.000008,
+        "description": "Perfect balance of speed and depth",
+        "optimization_threshold": 0.98,
+        "tradeoff_penalty": 0.001,
+        "optimization_areas": ["optimal_performance"]
+      },
+      {
+        "name": "rating_inflation_awareness",
+        "probability": 0.000006,
+        "description": "Always plays at true strength",
+        "rating_disparity": 400,
+        "inflation_penalty": 0.001,
+        "adjustment_patterns": ["authentic_strength"]
+      },
+      {
+        "name": "book_knowledge_limitations",
+        "probability": 0.00003,
+        "description": "Extensive opening book knowledge",
+        "book_depth": 25,
+        "limitation_penalty": 0.003,
+        "transposition_sensitivity": 0.98
+      },
+      {
+        "name": "interface_issues",
+        "probability": 0.000002,
+        "description": "Perfect technical execution",
+        "interface_penalty": 0.001,
+        "recovery_delay": 0,
+        "symptoms": ["almost_no_interface_issues"]
+      },
+      {
+        "name": "motivational_factors",
+        "probability": 0.00006,
+        "description": "Always perfectly motivated",
+        "motivation_range": [0.98, 1.0],
+        "motivation_penalty": 0.002,
+        "motivation_influences": ["optimal_performance"]
+      },
+      {
+        "name": "creative_inspiration",
+        "probability": 0.0003,
+        "description": "Calculated creativity when beneficial",
+        "creativity_threshold": 0.05,
+        "inspiration_penalty": 0.02,
+        "creative_types": ["optimal_creativity"]
+      },
+      {
+        "name": "calculation_depth_limits",
+        "probability": 0.00008,
+        "description": "Can calculate extremely deep when needed",
+        "max_depth": 16,
+        "depth_penalty": 0.005,
+        "limitation_triggers": ["only_extreme_complexity"]
+      },
+      {
+        "name": "evaluation_function_imperfections",
+        "probability": 0.00007,
+        "description": "Near-perfect position evaluation",
+        "evaluation_accuracy": 0.998,
+        "imperfection_penalty": 0.002,
+        "error_areas": ["extremely_rare_misjudgments"]
+      },
+      {
+        "name": "move_ordering_issues",
+        "probability": 0.00004,
+        "description": "Optimal move ordering",
+        "ordering_efficiency": 0.995,
+        "ordering_penalty": 0.001,
+        "inefficiency_types": ["almost_perfect_ordering"]
+      },
+      {
+        "name": "transposition_table_collisions",
+        "probability": 0.000003,
+        "description": "Minimal hash table issues",
+        "collision_rate": 0.000005,
+        "collision_penalty": 0.001,
+        "recovery_mechanism": "perfect_handling"
+      },
+      {
+        "name": "resource_management",
+        "probability": 0.00005,
+        "description": "Optimal resource utilization",
+        "resource_efficiency": 0.997,
+        "management_penalty": 0.001,
+        "inefficiency_areas": ["almost_no_inefficiencies"]
+      },
+      {
+        "name": "programming_bugs",
+        "probability": 0.000001,
+        "description": "Near-bug-free execution",
+        "bug_frequency": 0.0000005,
+        "bug_penalty": 0.0001,
+        "bug_types": ["extremely_rare_edge_cases"]
+      }
+    ]
+  },
+  "learning_weights": {
+    "description": "Comprehensive evaluation weights for master-level chess AI",
+    "material": 1.0,
+    "position": 0.52,
+    "mobility": 0.45,
+    "king_safety": 0.68,
+    "pawn_structure": 0.48,
+    "center_control": 0.62,
+    "piece_coordination": 0.41,
+    "tactical_threats": 0.78,
+    "initiative": 0.55,
+    "development": 0.58,
+    "space_advantage": 0.46,
+    "attack_potential": 0.71,
+    "defensive_solidity": 0.52,
+    "endgame_knowledge": 0.65,
+    "opening_principles": 0.61,
+    "middlegame_strategy": 0.69,
+    "time_management": 0.18,
+    "psychological_factors": 0.14,
+    "pattern_recognition": 0.27,
+    "calculation_accuracy": 0.36,
+    "risk_assessment": 0.24,
+    "opponent_modeling": 0.19,
+    "resource_allocation": 0.16,
+    "learning_adaptation": 0.21,
+    "error_correction": 0.23,
+    "strategic_planning": 0.66,
+    "tactical_opportunities": 0.81,
+    "positional_improvement": 0.51,
+    "material_conversion": 0.73,
+    "king_activity": 0.44,
+    "piece_harmony": 0.38,
+    "pawn_breaks": 0.32,
+    "weak_square_exploitation": 0.58,
+    "color_complexes": 0.36,
+    "outpost_creation": 0.47,
+    "file_control": 0.41,
+    "diagonal_control": 0.39,
+    "knight_outposts": 0.49,
+    "bishop_pair": 0.54,
+    "rook_activity": 0.63,
+    "queen_placement": 0.58,
+    "king_cover": 0.67,
+    "pawn_shield": 0.56,
+    "castling_rights": 0.37,
+    "tempo_advantage": 0.49,
+    "zugzwang_potential": 0.33,
+    "stalemate_traps": 0.21,
+    "perpetual_check": 0.31,
+    "exchange_sacrifices": 0.42,
+    "positional_sacrifices": 0.38,
+    "tactical_sacrifices": 0.64,
+    "endgame_technique": 0.30,
+    "opening_repertoire": 0.25,
+    "middlegame_transitions": 0.28,
+    "crisis_management": 0.32,
+    "time_pressure_handling": 0.20,
+    "fatigue_resistance": 0.17,
+    "concentration_maintenance": 0.24,
+    "pattern_memory": 0.22,
+    "strategic_flexibility": 0.26,
+    "tactical_creativity": 0.31,
+    "defensive_resilience": 0.29,
+    "attacking_precision": 0.34,
+    "calculation_depth": 0.38,
+    "evaluation_accuracy": 0.35,
+    "move_ordering_efficiency": 0.21,
+    "transposition_recognition": 0.18,
+    "book_knowledge": 0.23,
+    "theoretical_awareness": 0.19,
+    "practical_experience": 0.27,
+    "competitive_performance": 0.33,
+    "psychological_stability": 0.16,
+    "motivational_factors": 0.14,
+    "team_coordination": 0.12,
+    "hardware_optimization": 0.15,
+    "software_efficiency": 0.17,
+    "memory_management": 0.13,
+    "search_algorithms": 0.28,
+    "evaluation_functions": 0.32,
+    "knowledge_bases": 0.24,
+    "learning_algorithms": 0.21,
+    "self_improvement": 0.26,
+    "error_analysis": 0.23,
+    "performance_monitoring": 0.18,
+    "resource_utilization": 0.19,
+    "adaptive_behavior": 0.27,
+    "context_awareness": 0.31,
+    "situational_judgment": 0.29,
+    "decision_making": 0.34,
+    "risk_benefit_analysis": 0.25,
+    "long_term_planning": 0.22,
+    "short_term_tactics": 0.37,
+    "strategic_vision": 0.30,
+    "tactical_precision": 0.33,
+    "positional_understanding": 0.28,
+    "material_assessment": 0.35,
+    "time_evaluation": 0.16,
+    "space_control": 0.24,
+    "piece_mobility": 0.26,
+    "pawn_formation": 0.21,
+    "king_positioning": 0.32,
+    "piece_cooperation": 0.29,
+    "attack_preparation": 0.31,
+    "defense_organization": 0.27,
+    "counterplay_generation": 0.25,
+    "initiative_seizure": 0.28,
+    "advantage_conversion": 0.33,
+    "draw_avoidance": 0.14,
+    "win_conversion": 0.30,
+    "loss_prevention": 0.26,
+    "stalemate_avoidance": 0.15,
+    "repetition_handling": 0.13,
+    "threefold_recognition": 0.17,
+    "fifty_move_rule": 0.12,
+    "endgame_conversion": 0.29,
+    "technique_application": 0.54,
+    "opening_practice": 0.63,
+    "middlegame_mastery": 0.81,
+    "endgame_expertise": 0.69
+  }
+}

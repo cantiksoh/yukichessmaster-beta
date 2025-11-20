@@ -1,0 +1,13 @@
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+startCommand = "npm start"
+healthcheckPath = "/"
+restartPolicyType = "ON_FAILURE"
+
+[build.env]
+NODE_ENV = "production"
+
+[deploy.env]
+NODE_ENV = "production"

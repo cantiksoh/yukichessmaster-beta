@@ -1,0 +1,21 @@
+{
+    "version": 2,
+    "name": "yukichessmaster-beta",
+    "builds": [
+      {
+        "src": "server-new.js",
+        "use": "@vercel/node"
+      }
+    ],
+    "routes": [
+      {
+        "src": "/(.*)",
+        "dest": "server-new.js"
+      }
+    ],
+    "env": {
+      "NODE_ENV": "production"
+    },
+    "regions": ["iad1"]
+  }
+  

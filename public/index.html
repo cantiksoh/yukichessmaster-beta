@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Buddy - AI Chess Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">♔</span>
+                    <h1>Chess Buddy</h1>
+                </div>
+                <p class="subtitle">Your intelligent chess companion</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Game Setup Panel -->
+            <div class="setup-panel">
+                <div class="setup-grid">
+                    <div class="setup-group">
+                        <label>Game Mode</label>
+                        <select id="gameMode" class="select-modern">
+                            <option value="ai">🤖 Human vs AI</option>
+                            <option value="ai-vs-ai">👀 AI vs AI (Watch)</option>
+                            <option value="human-human">👥 Human vs Human</option>
+                        </select>
+                    </div>
+
+                    <div class="setup-group">
+                        <label>Your Color</label>
+                        <select id="playerColor" class="select-modern">
+                            <option value="w">⚪ White</option>
+                            <option value="b">⚫ Black</option>
+                        </select>
+                    </div>
+
+                    <div class="setup-group">
+                        <label>Piece Style</label>
+                        <select id="pieceStyle" class="select-modern">
+                            <option value="classic">♔ Classic</option>
+                            <option value="modern">✨ Modern</option>
+                            <option value="3d">🎯 3D Effect</option>
+                            <option value="text">📝 Text</option>
+                        </select>
+                    </div>
+
+                    <button id="newGameBtn" class="btn-primary">
+                        <span>🎮</span>
+                        New Game
+                    </button>
+                </div>
+            </div>
+
+            <!-- Game Area -->
+            <div class="game-area">
+                <!-- Chess Board -->
+                <div class="board-container">
+                    <div class="chess-board" id="chessBoard"></div>
+                </div>
+
+                <!-- Game Panel -->
+                <div class="game-panel">
+                    <!-- Player Profiles Card -->
+                    <div class="profiles-card">
+                        <div class="profiles-header">
+                            <h3>👥 Players</h3>
+                        </div>
+                        <div class="profiles-content">
+                            <div class="player-profile" id="whitePlayer">
+                                <div class="player-avatar">⚪</div>
+                                <div class="player-info">
+                                    <div class="player-name" id="whitePlayerName">You (White)</div>
+                                    <div class="player-rating">Rating: 1500</div>
+                                </div>
+                            </div>
+                            <div class="vs-divider">VS</div>
+                            <div class="player-profile" id="blackPlayer">
+                                <div class="player-avatar">🤖</div>
+                                <div class="player-info">
+                                    <div class="player-name" id="blackPlayerName">Yukichessmaster-Beta</div>
+                                    <div class="player-rating">Rating: 3000</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Captured Pieces Card -->
+                    <div class="captured-card">
+                        <div class="captured-header">
+                            <h3>🏆 Captured Pieces</h3>
+                        </div>
+                        <div class="captured-content">
+                            <div class="captured-section">
+                                <div class="captured-label">White captured:</div>
+                                <div class="captured-pieces" id="whiteCaptured"></div>
+                            </div>
+                            <div class="captured-section">
+                                <div class="captured-label">Black captured:</div>
+                                <div class="captured-pieces" id="blackCaptured"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Status Card -->
+                    <div class="status-card">
+                        <div class="status-header">
+                            <h3>Game Status</h3>
+                        </div>
+                        <div class="status-content">
+                            <div class="status-message" id="gameStatus">Ready to play!</div>
+                            <div class="turn-display" id="turnIndicator"></div>
+                        </div>
+                    </div>
+
+                    <!-- Controls Card -->
+                    <div class="controls-card">
+                        <div class="controls-grid">
+                            <button id="resetBtn" class="btn-secondary">
+                                <span>🔄</span>
+                                Reset
+                            </button>
+                            <button id="flipBoardBtn" class="btn-secondary">
+                                <span>🔄</span>
+                                Flip
+                            </button>
+                            <button id="hintBtn" class="btn-secondary">
+                                <span>💡</span>
+                                Hint
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Move History Card -->
+                    <div class="history-card">
+                        <div class="history-header">
+                            <h3>Move History</h3>
+                        </div>
+                        <div class="history-content">
+                            <div id="moveList" class="move-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html></contents>
+</xai:function_call">Теперь создам CSS файл для стилизации интерфейса с красивым шахматным дизайном. 
+
+<xai:function_call name="write">
+<parameter name="file_path">public/style.css
